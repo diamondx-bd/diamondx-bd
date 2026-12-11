@@ -79,6 +79,7 @@
       const {data,error}=await db.from("profiles").select("role,full_name,wallet_balance").eq("id",currentUser.id).maybeSingle();
       if(!error && data && data.role==="admin") isAdmin=true;
     }
+    $("openAdminBtn").hidden=!isAdmin;
     $("adminPanel").hidden=!isAdmin;
     if(isAdmin) { await loadAdminOrders(); await loadAdminTopups(); await loadAdminCodes(); fillEditOptions(); }
     if(currentUser) { await loadOrderHistory(); await loadWallet(); await loadUserCodes(); }
@@ -270,6 +271,7 @@
   function openModal(id){const modal=$(id);if(modal){modal.hidden=false;document.body.classList.add("modal-open");}}
   function closeModal(id){const modal=$(id);if(modal){modal.hidden=true;if(!document.querySelector(".modal-backdrop:not([hidden])"))document.body.classList.remove("modal-open");}}
   $("openLoginBtn").addEventListener("click",()=>openModal("loginModal"));
+  $("openAdminBtn").addEventListener("click",()=>$("adminPanel").scrollIntoView({behavior:"smooth",block:"start"}));
   $("openProfileBtn").addEventListener("click",()=>{openModal("profileModal");if(currentUser)loadOrderHistory();});
   document.querySelectorAll("[data-close-modal]").forEach(btn=>btn.addEventListener("click",()=>closeModal(btn.dataset.closeModal)));
   document.querySelectorAll(".modal-backdrop").forEach(backdrop=>backdrop.addEventListener("click",event=>{if(event.target===backdrop)closeModal(backdrop.id);}));
